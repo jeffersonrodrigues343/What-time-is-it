@@ -1,0 +1,216 @@
+/* Configuração geral da página */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f0f0; /* Um fundo um pouco mais claro */
+  font-family: Arial, sans-serif;
+}
+
+/* O corpo principal do relógio */
+.kit-cat-clock {
+  position: relative;
+  width: 200px;
+  height: 300px;
+}
+
+/* Cabeça do gato */
+.head {
+  width: 200px;
+  height: 150px;
+  background-color: black;
+  border-radius: 50% 50% 40% 40%;
+  position: relative;
+  z-index: 2;
+}
+
+.ears {
+  position: absolute;
+  width: 100%;
+}
+.ear {
+  width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 40px solid black;
+  position: absolute;
+  top: -20px;
+}
+.ear.left { left: 20px; }
+.ear.right { right: 20px; }
+
+/* Olhos e a animação */
+.eyes {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.3s ease-in-out; 
+}
+.eye {
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 50%;
+  margin: 0 10px;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid black;
+}
+.pupil {
+  width: 25px;
+  height: 25px;
+  background-color: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 18px;
+  left: 18px;
+}
+.eyes.left { transform: translateX(-15px); }
+.eyes.right { transform: translateX(15px); }
+
+.nose {
+  width: 20px;
+  height: 10px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* NOVO: Sorriso e Bigodes */
+.mouth-container {
+  position: absolute;
+  width: 80px;
+  height: 40px;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.mouth {
+  width: 40px;
+  height: 20px;
+  border-bottom: 3px solid white;
+  border-radius: 0 0 20px 20px;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.mouth::before, .mouth::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 10px;
+  border-top: 3px solid white;
+  border-radius: 50%;
+  top: -5px;
+}
+.mouth::before { left: -25px; transform: rotate(-15deg); }
+.mouth::after { right: -25px; transform: rotate(15deg); }
+
+/* Corpo do gato (onde fica o relógio) */
+.body {
+  width: 160px;
+  height: 180px;
+  background-color: black;
+  border-radius: 40% 40% 50% 50%;
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.bowtie {
+  width: 0;
+  height: 0;
+  border: 20px solid white;
+  border-radius: 5px;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* NOVO: Mãos e Patas */
+.cat-hand {
+  width: 30px;
+  height: 30px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 40px;
+  z-index: 3;
+}
+.left-hand { left: -15px; }
+.right-hand { right: -15px; }
+
+.paws {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+.paw {
+  width: 15px;
+  height: 10px;
+  background-color: white;
+  border-radius: 5px;
+}
+
+/* O mostrador do relógio */
+.clock-face {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 130px;
+  background-color: white;
+  border-radius: 50%;
+  border: 5px solid black;
+  font-weight: bold;
+}
+.center-dot {
+  width: 10px;
+  height: 10px;
+  background-color: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+.hand {
+  --rotation: 0;
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom;
+  transform: translateX(-50%) rotate(calc(var(--rotation) * 1deg));
+  border-radius: 5px;
+  background-color: black;
+}
+.hour-hand { width: 6px; height: 40px; }
+.minute-hand { width: 4px; height: 55px; }
+.second-hand { width: 2px; height: 60px; background-color: #d82a2a; }
+
+/* NOVO: Números do Relógio */
+.number {
+  position: absolute;
+  color: black;
+  font-size: 20px;
+}
+.twelve { top: 6px; left: 50%; transform: translateX(-50%); }
+.three { top: 50%; right: 10px; transform: translateY(-50%); }
+.six { bottom: 6px; left: 50%; transform: translateX(-50%); }
+.nine { top: 50%; left: 10px; transform: translateY(-50%); }
